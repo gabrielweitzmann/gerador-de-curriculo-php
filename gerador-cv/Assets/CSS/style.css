@@ -1,0 +1,80 @@
+
+/*  Estilo do Formulário (index.html) */
+/* Adiciona um espaçamento melhor entre os grupos de campos */
+fieldset {
+    margin-bottom: 1.5rem;
+}
+
+
+/* Estilo para o Currículo (gerador-de-cv.php) */
+/* Trava a barra de ações no topo da tela ao rolar */
+.actions-bar {
+    position: sticky; /* Fixa o elemento */
+    top: 0; /* No topo da tela */
+    z-index: 1000; /* Garante que fique acima de outros elementos */
+}
+
+/* Botão de Download Personalizado */
+.btn-download-direct {
+    background-color: #28a79c; /* Ciano */
+    border-color: #21a79c; 
+    color: white;
+}
+
+.btn-download-direct:hover {
+    background-color: #09746b; /* Ciano mais escuro */
+    border-color: #09746b;
+    color: white;
+}
+
+
+/*
+ * Regras de Impressão para o Currículo
+ */
+@media print {
+    
+    /* 1. Esconde a barra de botões (para não sair na impressão) */
+    .actions-bar {
+        display: none !important;
+    }
+
+    /* 2. Reseta o body, removendo fundos e margens */
+    body, .bg-light {
+        background-color: #fff !important; /* !important força a regra */
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    /* 3. Remove margens e padding do container do Bootstrap */
+    .container, .my-5 {
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    
+    /* 4. Remove padding das colunas de grid */
+    .row, .col-md-10, .mx-auto {
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    /* 5. Remove todo o estilo do "card" */
+    .card, .shadow-sm, .border-0 {
+        border: none !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+    }
+
+    /* 6. Remove o padding de dentro do card (o .p-5) */
+    .card-body, .p-5 {
+        padding: 0 !important;
+    }
+
+    /* 7. (Opcional) Tenta evitar que seções quebrem no meio da página */
+    section, header {
+        page-break-inside: avoid;
+    }
+}
